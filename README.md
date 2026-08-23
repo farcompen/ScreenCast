@@ -2,14 +2,30 @@
 
 Android telefon -> Android TV / Xiaomi TV Box ekran yansıtma prototipi.
 
-## Uygulamalar
+## Modüller
 - `sender`: Android telefon uygulaması.
 - `receiver`: Android TV / TV Box uygulaması.
 
-## Çalışma
-Telefon ve TV aynı Wi-Fi/LAN üzerinde olmalıdır. Receiver UDP 37020 ile keşif, TCP 37021 ile H.264 stream kabul eder.
+## GitHub Actions
+Repository kökünde `gradlew` bulunur. Workflow önce Gradle 8.7'yi kurar, ardından `./gradlew assembleDebug` çalıştırır.
 
-## Build
-GitHub Actions `Build ScreenCast APKs` workflow'u iki debug APK üretir.
+Her push'ta otomatik build yapılır. Ayrıca **Actions -> Build ScreenCast APKs -> Run workflow** ile manuel çalıştırılabilir.
 
-> Bu ilk prototiptir. Sonraki aşamada cihaz adı/QR eşleştirme, ses, yeniden bağlanma, adaptif çözünürlük, bitrate kontrolü ve daha sağlam H.264 codec config yönetimi eklenmelidir.
+Build sonunda iki artifact oluşur:
+- `ScreenCast-Sender-debug`
+- `ScreenCast-Receiver-debug`
+
+## Klasör yapısı
+```text
+ScreenCast/
+├── .github/workflows/build-app.yml
+├── gradlew
+├── gradlew.bat
+├── gradle/wrapper/gradle-wrapper.properties
+├── build.gradle.kts
+├── settings.gradle.kts
+├── sender/
+└── receiver/
+```
+
+> Not: `gradlew` burada CI için hafif bir launcher olarak kullanılır; GitHub Actions Gradle 8.7'yi `gradle/actions/setup-gradle` ile sağlar.
